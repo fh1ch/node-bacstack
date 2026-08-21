@@ -14,6 +14,24 @@ describe('bacstack - Services layer GetEventInformation unit', () => {
       lastReceivedObjectId: {type: 8, instance: 15}
     });
   });
+
+  it('should successfully decode a request without the optional object identifier', () => {
+    const buffer = utils.getBuffer();
+    const result = baServices.getEventInformation.decode(buffer.buffer, 0, 0);
+    delete result.len;
+    expect(result).toEqual({
+      lastReceivedObjectId: null
+    });
+  });
+
+  it('should not read beyond the end of a request without payload', () => {
+    const buffer = Buffer.from([]);
+    const result = baServices.getEventInformation.decode(buffer, 0, 0);
+    delete result.len;
+    expect(result).toEqual({
+      lastReceivedObjectId: null
+    });
+  });
 });
 
 describe('GetEventInformationAcknowledge', () => {
