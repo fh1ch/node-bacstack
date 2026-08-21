@@ -37,6 +37,17 @@ describe('bacstack - Services layer ReadProperty unit', () => {
       property: {id: 85, index: 2}
     });
   });
+
+  it('should successfully encode and decode with array index 0', () => {
+    const buffer = utils.getBuffer();
+    baServices.readProperty.encode(buffer, 4, 630, 85, 0);
+    const result = baServices.readProperty.decode(buffer.buffer, 0, buffer.offset);
+    delete result.len;
+    expect(result).toEqual({
+      objectId: {type: 4, instance: 630},
+      property: {id: 85, index: 0}
+    });
+  });
 });
 
 describe('ReadPropertyAcknowledge', () => {
